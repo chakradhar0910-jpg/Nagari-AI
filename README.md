@@ -1,93 +1,258 @@
-# Nagara-AI
+# 🏙️ Nagara AI – Smart City Intelligence & Tourism Platform
 
+> **"One City. One Platform. Infinite Possibilities."**
 
+Nagara AI is a production-ready, AI-powered Smart City Operating System that connects **citizens**, **tourists**, and **government authorities** through a unified intelligent platform — built for Hyderabad, scalable to any city.
 
-## Getting started
+---
 
-To make it easy for you to get started with GitLab, here's a list of recommended next steps.
+## 📸 Platform Overview
 
-Already a pro? Just edit this README.md and make it your own. Want to make it easy? [Use the template at the bottom](#editing-this-readme)!
+| Module | Description |
+|--------|-------------|
+| 🧳 **Smart Tourism** | AI itinerary generation, crowd predictions, attraction discovery |
+| 🚦 **Traffic Intelligence** | Live congestion monitoring, route optimization, incident alerts |
+| 📸 **Civic Issue Reporting** | AI image detection for potholes, garbage, water leaks |
+| 🚨 **Emergency Response** | Nearest hospitals, police & fire stations with GPS navigation |
+| 🤖 **AI City Assistant** | Conversational AI powered by Gemini for all city queries |
+| 📊 **Government Dashboard** | Analytics, heatmaps, city health scores, AI insights |
 
-## Add your files
+---
 
-- [ ] [Create](https://docs.gitlab.com/ee/user/project/repository/web_editor.html#create-a-file) or [upload](https://docs.gitlab.com/ee/user/project/repository/web_editor.html#upload-a-file) files
-- [ ] [Add files using the command line](https://docs.gitlab.com/ee/gitlab-basics/add-file.html#add-a-file-using-the-command-line) or push an existing Git repository with the following command:
+## 🚀 Quick Start (5 Minutes)
+
+### 1. Clone & Install
+
+```bash
+git clone https://github.com/your-repo/Nagara-AI.git
+cd Nagara-AI
+pip install -r requirements.txt
+```
+
+### 2. Configure Environment
+
+```bash
+cp .env.example .env
+# Edit .env and add your GEMINI_API_KEY
+```
+
+Get your free Gemini API key at: https://makersuite.google.com/app/apikey
+
+### 3. Launch the Platform
+
+```bash
+# Start Streamlit Frontend (Primary)
+streamlit run app.py
+
+# Optional: Start FastAPI Backend (separate terminal)
+cd backend
+uvicorn main:app --reload --port 8000
+```
+
+### 4. Open in Browser
+
+- **Frontend:** http://localhost:8501
+- **API Docs:** http://localhost:8000/docs
+
+---
+
+## 📁 Project Structure
 
 ```
-cd existing_repo
-git remote add origin https://code.swecha.org/lshiva21/nagara-ai.git
-git branch -M main
-git push -uf origin main
+Nagara-AI/
+├── app.py                      # 🏠 Main Streamlit entry point
+├── requirements.txt            # 📦 Python dependencies
+├── .env.example                # ⚙️ Environment config template
+├── .streamlit/
+│   └── config.toml             # 🎨 Streamlit dark theme config
+│
+├── pages/                      # 📄 Streamlit multi-page modules
+│   ├── Tourism.py              # 🧳 Smart Tourism Assistant
+│   ├── Traffic.py              # 🚦 Traffic Intelligence
+│   ├── Civic_Reporting.py      # 📸 Civic Issue Detection
+│   ├── Emergency.py            # 🚨 Emergency Response
+│   ├── AI_Assistant.py         # 🤖 AI City Chatbot
+│   └── Government_Dashboard.py # 📊 Gov Analytics Dashboard
+│
+├── database/
+│   ├── __init__.py
+│   ├── db_manager.py           # 🗄️ SQLite CRUD & schema
+│   └── nagara.db               # 💾 Auto-created SQLite DB
+│
+├── ai/
+│   ├── __init__.py
+│   ├── chatbot.py              # 🤖 Gemini AI integration
+│   ├── issue_detector.py       # 👁️ Vision AI for civic issues
+│   └── health_score.py         # 📊 City health & crowd prediction
+│
+├── maps/
+│   ├── __init__.py
+│   └── city_maps.py            # 🗺️ Folium interactive maps
+│
+├── backend/
+│   ├── __init__.py
+│   └── main.py                 # ⚡ FastAPI REST API
+│
+├── analytics/
+│   ├── __init__.py
+│   └── dashboard.py            # 📈 Analytics & reporting engine
+│
+└── utils/
+    ├── __init__.py
+    └── session_manager.py      # 🔐 Streamlit session management
 ```
 
-## Integrate with your tools
+---
 
-- [ ] [Set up project integrations](https://code.swecha.org/lshiva21/nagara-ai/-/settings/integrations)
+## 👥 Team Structure & Contributions
 
-## Collaborate with your team
+| Member | Role | Responsibilities | Files |
+|--------|------|-----------------|-------|
+| **Member 1** | Frontend & UI | Home, all page layouts, navigation, components | `app.py`, `pages/*.py` |
+| **Member 2** | Backend & APIs | FastAPI, REST endpoints, auth, integration | `backend/main.py` |
+| **Member 3** | Database Layer | Schema, CRUD, seed data, query optimization | `database/db_manager.py` |
+| **Member 4** | AI & Intelligence | Gemini, vision AI, health scores, crowd prediction | `ai/*.py` |
+| **Member 5** | Maps & Analytics | Folium maps, heatmaps, reporting, government dashboard | `maps/`, `analytics/` |
 
-- [ ] [Invite team members and collaborators](https://docs.gitlab.com/ee/user/project/members/)
-- [ ] [Create a new merge request](https://docs.gitlab.com/ee/user/project/merge_requests/creating_merge_requests.html)
-- [ ] [Automatically close issues from merge requests](https://docs.gitlab.com/ee/user/project/issues/managing_issues.html#closing-issues-automatically)
-- [ ] [Enable merge request approvals](https://docs.gitlab.com/ee/user/project/merge_requests/approvals/)
-- [ ] [Set auto-merge](https://docs.gitlab.com/ee/user/project/merge_requests/merge_when_pipeline_succeeds.html)
+---
 
-## Test and Deploy
+## 🔌 API Reference
 
-Use the built-in continuous integration in GitLab.
+### Base URL: `http://localhost:8000`
 
-- [ ] [Get started with GitLab CI/CD](https://docs.gitlab.com/ee/ci/quick_start/index.html)
-- [ ] [Analyze your code for known vulnerabilities with Static Application Security Testing (SAST)](https://docs.gitlab.com/ee/user/application_security/sast/)
-- [ ] [Deploy to Kubernetes, Amazon EC2, or Amazon ECS using Auto Deploy](https://docs.gitlab.com/ee/topics/autodevops/requirements.html)
-- [ ] [Use pull-based deployments for improved Kubernetes management](https://docs.gitlab.com/ee/user/clusters/agent/)
-- [ ] [Set up protected environments](https://docs.gitlab.com/ee/ci/environments/protected_environments.html)
+| Method | Endpoint | Description |
+|--------|----------|-------------|
+| GET | `/` | Platform info & health |
+| POST | `/api/v1/chat` | AI city assistant chat |
+| GET | `/api/v1/tourism/places` | List tourist attractions |
+| GET | `/api/v1/tourism/events` | Upcoming events |
+| POST | `/api/v1/tourism/itinerary` | Generate AI itinerary |
+| GET | `/api/v1/tourism/crowd/{place}` | Crowd predictions |
+| GET | `/api/v1/traffic` | Live traffic data |
+| GET | `/api/v1/traffic/hotspots` | Top congested zones |
+| GET | `/api/v1/complaints` | List civic complaints |
+| POST | `/api/v1/complaints` | Submit new complaint |
+| POST | `/api/v1/complaints/analyze-image` | AI image analysis |
+| PATCH | `/api/v1/complaints/{id}/status` | Update complaint status |
+| GET | `/api/v1/emergency` | Emergency services |
+| GET | `/api/v1/emergency/nearest` | Nearest service by GPS |
+| GET | `/api/v1/analytics/health-scores` | Area health scores |
+| GET | `/api/v1/analytics/city-summary` | City-wide KPIs |
 
-***
+Full interactive docs: http://localhost:8000/docs
 
-# Editing this README
+---
 
-When you're ready to make this README your own, just edit this file and use the handy template below (or feel free to structure it however you want - this is just a starting point!). Thanks to [makeareadme.com](https://www.makeareadme.com/) for this template.
+## 🗄️ Database Schema
 
-## Suggestions for a good README
+### Tables
 
-Every project is different, so consider which of these sections apply to yours. The sections used in the template are suggestions for most open source projects. Also keep in mind that while a README can be too long and detailed, too long is better than too short. If you think your README is too long, consider utilizing another form of documentation rather than cutting out information.
+- **`users`** – Platform users (tourists, citizens, govt)
+- **`complaints`** – Civic issue reports with AI analysis
+- **`tourist_places`** – 12+ Hyderabad attractions with metadata
+- **`traffic_data`** – Real-time zone congestion & speed
+- **`emergency_services`** – 12+ hospitals, police, fire stations
+- **`events`** – City events & festivals
+- **`analytics_data`** – Time-series city metrics (30-day seed)
+- **`chat_logs`** – AI assistant conversation history
 
-## Name
-Choose a self-explaining name for your project.
+---
 
-## Description
-Let people know what your project can do specifically. Provide context and add a link to any reference visitors might be unfamiliar with. A list of Features or a Background subsection can also be added here. If there are alternatives to your project, this is a good place to list differentiating factors.
+## 🤖 AI Features
 
-## Badges
-On some READMEs, you may see small images that convey metadata, such as whether or not all the tests are passing for the project. You can use Shields to add some to your README. Many services also have instructions for adding a badge.
+### Gemini Integration
+- **Chat**: Contextual city assistant with conversation history
+- **Itinerary Generation**: Custom multi-day travel plans
+- **Vision AI**: Civic issue detection from uploaded photos
+- **Offline Mode**: Smart rule-based fallback (no API key needed)
 
-## Visuals
-Depending on what you are making, it can be a good idea to include screenshots or even a video (you'll frequently see GIFs rather than actual videos). Tools like ttygif can help, but check out Asciinema for a more sophisticated method.
+### Offline Fallback
+The platform works **without a Gemini API key** using intelligent rule-based responses for:
+- Tourism queries & itineraries
+- Traffic information
+- Emergency contacts
+- Food recommendations
+- Civic issue categorization (mock analysis)
 
-## Installation
-Within a particular ecosystem, there may be a common way of installing things, such as using Yarn, NuGet, or Homebrew. However, consider the possibility that whoever is reading your README is a novice and would like more guidance. Listing specific steps helps remove ambiguity and gets people to using your project as quickly as possible. If it only runs in a specific context like a particular programming language version or operating system or has dependencies that have to be installed manually, also add a Requirements subsection.
+---
 
-## Usage
-Use examples liberally, and show the expected output if you can. It's helpful to have inline the smallest example of usage that you can demonstrate, while providing links to more sophisticated examples if they are too long to reasonably include in the README.
+## 🗺️ Maps
 
-## Support
-Tell people where they can go to for help. It can be any combination of an issue tracker, a chat room, an email address, etc.
+Built with **Folium + OpenStreetMap + CartoDB Dark tiles**:
+- 🧳 Tourist attraction markers with info popups
+- 🔥 Complaint density heatmaps
+- 🟢🟡🔴 Color-coded traffic congestion circles
+- 🏥 Emergency services with distance calculation
+- 🗺️ Mini-map overlay for navigation context
 
-## Roadmap
-If you have ideas for releases in the future, it is a good idea to list them in the README.
+---
 
-## Contributing
-State if you are open to contributions and what your requirements are for accepting them.
+## 🏙️ City Health Score System
 
-For people who want to make changes to your project, it's helpful to have some documentation on how to get started. Perhaps there is a script that they should run or some environment variables that they need to set. Make these steps explicit. These instructions could also be useful to your future self.
+Each area is scored across 5 dimensions:
 
-You can also document commands to lint the code or run tests. These steps help to ensure high code quality and reduce the likelihood that the changes inadvertently break something. Having instructions for running tests is especially helpful if it requires external setup, such as starting a Selenium server for testing in a browser.
+| Dimension | Weight | Data Source |
+|-----------|--------|-------------|
+| Traffic Flow | 20% | Live traffic data |
+| Public Safety | 25% | Police reports |
+| Cleanliness | 20% | Sanitation complaints |
+| Infrastructure | 20% | Civic reports |
+| Tourist Activity | 15% | Footfall analytics |
 
-## Authors and acknowledgment
-Show your appreciation to those who have contributed to the project.
+**Grade Scale:** A+ (90+) → A (85+) → B+ (80+) → B (75+) → C+ (70+) → C
 
-## License
-For open source projects, say how it is licensed.
+---
 
-## Project status
-If you have run out of energy or time for your project, put a note at the top of the README saying that development has slowed down or stopped completely. Someone may choose to fork your project or volunteer to step in as a maintainer or owner, allowing your project to keep going. You can also make an explicit request for maintainers.
+## 🚀 Deployment
+
+### Docker (Recommended)
+```bash
+docker build -t nagara-ai .
+docker run -p 8501:8501 -p 8000:8000 -e GEMINI_API_KEY=your_key nagara-ai
+```
+
+### Cloud Platforms
+- **Streamlit Cloud**: Connect GitHub repo → deploy automatically
+- **Render / Railway**: Use `Procfile` for FastAPI
+- **Google Cloud Run**: Container-based deployment
+
+### Environment Variables for Production
+```
+GEMINI_API_KEY=your_production_key
+DEBUG=False
+SECRET_KEY=your-random-secret-key
+DATABASE_URL=postgresql://user:pass@host:5432/nagara_db
+```
+
+---
+
+## 🛠️ Tech Stack
+
+| Layer | Technology |
+|-------|-----------|
+| Frontend | Streamlit 1.32+, Custom CSS |
+| Backend | FastAPI, Uvicorn |
+| Database | SQLite (dev) / PostgreSQL (prod) |
+| AI | Google Gemini 1.5 Flash |
+| Maps | Folium, OpenStreetMap, CartoDB |
+| Language | Python 3.10+ |
+
+---
+
+## 📄 License
+
+MIT License – Open source for hackathon and educational use.
+
+---
+
+## 🙏 Acknowledgments
+
+- **Google Gemini AI** – Natural language & vision intelligence
+- **OpenStreetMap** – Open geospatial data
+- **Streamlit** – Rapid Python web app framework
+- **Folium** – Python mapping library
+- **GHMC Hyderabad** – City data inspiration
+
+---
+
+*Built with ❤️ for Smart Cities · Nagara AI Team*
