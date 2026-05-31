@@ -1,0 +1,19 @@
+[theme]
+base = "dark"
+primaryColor = "#f0a500"
+backgroundColor = "#0a0e1a"
+secondaryBackgroundColor = "#161d2e"
+textColor = "#e8eaf0"
+font = "sans serif"
+
+[server]
+port = 8501
+enableCORS = false
+enableXsrfProtection = true
+maxUploadSize = 10
+
+[browser]
+gatherUsageStats = false
+
+[runner]
+fastReruns = true
